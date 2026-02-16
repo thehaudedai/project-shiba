@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cil877ubglc1b"]
+
+[ext_resource type="AudioStream" uid="uid://bxmon6ljhji0f" path="res://assets/sounds/background.wav" id="1_mxt8k"]
+
+[node name="Background Sound" type="AudioStreamPlayer"]
+stream = ExtResource("1_mxt8k")
+autoplay = true
+bus = &"Background"

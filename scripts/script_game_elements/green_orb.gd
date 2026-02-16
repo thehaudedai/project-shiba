@@ -58,9 +58,9 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	# -------------------------------------------------------------------------------
 	# Border Mechanics
-	var diameter = get_radius() * 2
-	position.x = clamp(position.x, 0, RIGHT_BOUND - diameter)
-	position.y = clamp(position.y, 0, LOWER_BOUND - diameter)
+	var _diameter = get_radius() * 2
+	#position.x = clamp(position.x, 0, RIGHT_BOUND - diameter)
+	#position.y = clamp(position.y, 0, LOWER_BOUND - diameter)
 # -------------------------------------------------------------------------------
 
 
@@ -109,11 +109,12 @@ func apply_stage(stage_number):
 
 
 # -------------------------------------------------------------------------------
-func apply_damage():
+func self_damage():
 	apply_stage(current_stage+1)
 	
-func apply_heal():
-	apply_stage(current_stage-1)
+func self_heal():
+	if current_stage != 1:
+		apply_stage(current_stage-1)
 # -------------------------------------------------------------------------------
 
 
